@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise for Abuzar 💙</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow-x:hidden;
+ font-family:Georgia,serif;color:white;text-align:center;
+ background:linear-gradient(135deg,#080e2b,#24204c,#59305e);
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background-image:
+ radial-gradient(white 1px,transparent 1px),
+ radial-gradient(#f6b7e5 1px,transparent 1px);
+ background-size:55px 55px,95px 95px;
+ animation:stars 15s linear infinite;opacity:.5;
+}
+@keyframes stars{
+ to{background-position:100px 100px,-100px 100px}
+}
+.container{
+ position:relative;z-index:2;width:min(92%,550px);
+ margin:30px auto;padding:25px 18px;
+ border:1px solid #e9b8e8;border-radius:28px;
+ background:#ffffff12;backdrop-filter:blur(12px);
+ box-shadow:0 0 35px #e5a6ff30;
+}
+h1{color:#ffd9ef;font-size:32px}
+h2{color:#ffd9ef}
+p{line-height:1.8;font-size:17px}
+.teddy{
+ font-size:75px;display:inline-block;
+ animation:bounce 1.7s infinite;
+}
+@keyframes bounce{
+ 0%,100%{transform:translateY(0) rotate(-5deg)}
+ 50%{transform:translateY(-15px) rotate(5deg)}
+}
+button{
+ border:0;border-radius:25px;padding:13px 22px;
+ margin:8px;background:linear-gradient(90deg,#f5a8d7,#d8b2ff);
+ color:#261334;font-weight:bold;font-size:15px;cursor:pointer;
+ transition:.3s;
+}
+button:hover{transform:scale(1.06);box-shadow:0 0 18px #ffb5e7}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,textarea{
+ width:92%;padding:14px;border-radius:18px;
+ border:1px solid pink;background:white;color:#333;
+ font-size:16px;margin:12px 0;
+}
+textarea{resize:vertical;min-height:110px}
+.page{display:none;animation:appear .8s ease}
+.page.active{display:block}
+@keyframes appear{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.option{
+ display:block;width:90%;margin:10px auto;
+ background:#ffffff20;color:white;border:1px solid #e9b8e8;
+}
+.result{color:#ffe1a9;font-size:18px;min-height:30px}
+.wheel{
+ width:190px;height:190px;border-radius:50%;margin:22px auto;
+ border:7px solid #ffd9ef;
+ background:conic-gradient(
+ #f5a8d7 0 90deg,#8061aa 90deg 180deg,
+ #f4c5dd 180deg 270deg,#4e548c 270deg);
+ display:flex;align-items:center;justify-content:center;
+ font-size:45px;transition:transform 3s cubic-bezier(.15,.7,.2,1);
+}
+.letter{
+ background:#fff0fa;color:#50304f;padding:22px;
+ border-radius:18px;line-height:1.9;margin:15px 0;
+ text-align:left;
+}
+.envelope{
+ font-size:85px;cursor:pointer;
+ animation:envelope 1.3s infinite alternate;
+}
+@keyframes envelope{
+ from{transform:translateY(0) rotate(-5deg)}
+ to{transform:translateY(-12px) rotate(5deg)}
+}
+.heart{
+ position:fixed;bottom:-40px;animation:float 8s linear;
+ pointer-events:none;z-index:0;
+}
+@keyframes float{
+ 0%{transform:translateY(0) rotate(0);opacity:0}
+ 20%{opacity:1}
+ 100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+.sparkle{animation:twinkle 1.2s infinite alternate}
+@keyframes twinkle{to{opacity:.35;transform:scale(.8)}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+</style>
+</head>
+
+<body>
+<canvas id="confetti"></canvas>
+<div class="container">
+
+<section class="page active" id="p1">
+ <div class="teddy">🧸</div>
+ <h1>A Little Surprise</h1>
+ <h2>Especially For Abuzar 💙</h2>
+ <p>Ek choti si website hai...<br>
+ lekin is mein bohat saari pyari baatein chhupi hain! 🤭</p>
+ <p class="sparkle">✨ Made with lots of love and good wishes ✨</p>
+ <button onclick="show('p2')">Let's Begin 💗</button>
+</section>
+
+<section class="page" id="p2">
+ <div class="teddy">🔐</div>
+ <h1>Secret Entry</h1>
+ <p>Abuzar, password yaad hai? 👀</p>
+ <p><b>The nickname you use for me… 🤭❤️</b></p>
+ <input id="pass" type="password" placeholder="Enter secret password">
+ <br>
+ <button onclick="unlock()">Unlock My Surprise 💌</button>
+ <p id="error" class="result"></p>
+</section>
+
+<section class="page" id="p3">
+ <div class="teddy">🥳</div>
+ <h1>Yayyy! You Made It!</h1>
+ <p>Finally! 😂 Mujhe pata tha aap guess kar lenge!</p>
+ <p>Ready hain? Aapke liye kuch funny aur lovely challenges hain! 💗</p>
+ <button onclick="show('p4')">Let's Play 🎮</button>
+</section>
+
+<section class="page" id="p4">
+ <h2>Round 1 😂</h2>
+ <div class="teddy">🤭</div>
+ <p><b>Hum dono mein zyada drama kaun karta hai?</b></p>
+ <button class="option" onclick="answer('Drama ka award dono ko milta hai! 🏆')">Obviously me 😂</button>
+ <button class="option" onclick="answer('Abuzar ka drama level alag hai! 🤣')">Abuzar, of course!</button>
+ <button class="option" onclick="answer('Dono hi drama champions hain! 😂')">Dono hi! 🤣</button>
+ <p id="result" class="result"></p>
+ <button onclick="show('p5')">Next Round 💗</button>
+</section>
+
+<section class="page" id="p5">
+ <h2>Round 2 🥹</h2>
+ <div class="teddy">💭</div>
+ <p><b>What makes our friendship special?</b></p>
+ <button class="option" onclick="answer2('Exactly! The little things matter the most. ❤️')">Our silly conversations 😂</button>
+ <button class="option" onclick="answer2('Yes! Being there for each other means a lot. 💗')">Always supporting each other 🫶</button>
+ <button class="option" onclick="answer2('Bilkul! Every moment becomes a memory. ✨')">Our unforgettable memories 🥹</button>
+ <p id="result2" class="result"></p>
+ <button onclick="show('p6')">Next Game 🎡</button>
+</section>
+
+<section class="page" id="p6">
+ <h2>Lucky Wheel 🎡</h2>
+ <p>Chaliye dekhte hain aapki kismat kya kehti hai!</p>
+ <div class="wheel" id="wheel">💗</div>
+ <button id="spinButton" onclick="spin()">SPIN THE WHEEL ✨</button>
+ <p id="wheelResult" class="result"></p>
+ <button id="wheelNext" style="display:none" onclick="show('p7')">Continue 💌</button>
+</section>
+
+<section class="page" id="p7">
+ <div class="teddy">💌</div>
+ <h1>Now Your Turn!</h1>
+ <p>Abuzar, ab aapki baari! 🤭</p>
+ <p><b>Aapke according hum dono ki sabse pyari baat kya hai? ❤️</b></p>
+ <textarea id="typedAnswer" placeholder="Write anything from your heart..."></textarea>
+ <br>
+ <button onclick="submitAnswer()">Submit My Answer 💗</button>
+ <p id="typingResult" class="result"></p>
+</section>
+
+<section class="page" id="p8">
+ <div class="teddy">🥹</div>
+ <h1>Awww! Thank You!</h1>
+ <p>Your answer has been received! 💗</p>
+ <p>Aapka jawab is little surprise ka ek special part ban gaya hai.</p>
+ <p>Ready for one more surprise? 🤭</p>
+ <button onclick="show('p9')">Open My Letter 💌</button>
+</section>
+
+<section class="page" id="p9">
+ <h1>A Little Letter For You</h1>
+ <p>Tap the envelope to open your message! 💗</p>
+ <div class="envelope" id="envelope" onclick="openLetter()">💌</div>
+ <div id="letterContent" style="display:none">
+  <div class="letter">
+   <h2 style="color:#8b4c83">A Little Message for You 💌</h2>
+   Dear Abuzar,
+   <br><br>
+   I just want you to know that you are truly special.
+   I'm so happy to have a buddy like you in my life.
+   Your silly jokes, random talks and little moments
+   always make things better. 🥹💗
+   <br><br>
+   Thank you for being there, for making me laugh
+   and for being your wonderful self.
+   <br><br>
+   I hope you always stay happy, keep smiling and
+   achieve everything your heart wishes for.
+   <br><br>
+   No matter how busy life gets, I hope we always
+   keep this beautiful bond and make more lovely
+   memories together.
+   <br><br>
+   <b>You are a little part of my happiness, and
+   I'm really glad to have you! 🧸✨</b>
+  </div>
+  <button onclick="show('p10')">One Last Surprise 🎁</button>
+ </div>
+</section>
+
+<section class="page" id="p10">
+ <div class="teddy">🎆</div>
+ <h1>Happy New Year 2027!</h1>
+ <h2>Dear Abuzar 💙</h2>
+ <p>
+ May your 2027 be full of happiness, success,
+ beautiful memories and endless blessings
+ <br><br>
+ Allah aapki har achi dua qabool kare,
+ aapko hamesha khush rakhe Ameen🤲
+ <br><br>
+ Keep smiling, keep shining and stay the same
+ wonderful person✨
+ </p>
+ <h2>Advance Happy New Year! 🎉</h2>
+ <p>With lots of duas & best wishes 💗</p>
+ <p>— Your favourite buddy 🤭</p>
+ <button onclick="celebrate()">Celebrate Again! 🎆</button>
+</section>
+
+</div>
+
+<script>
+const PASSWORD = "Sweety";
+
+function show(id){
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+ document.getElementById(id).classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function unlock(){
+ const val=document.getElementById("pass").value.trim();
+ if(val.toLowerCase()===PASSWORD.toLowerCase()){
+  show("p3");
+ }else{
+  document.getElementById("error").innerText=
+  "Oops! Dobara try kijiye Abuzar 😂";
+ }
+}
+
+function answer(msg){
+ document.getElementById("result").innerText=msg;
+}
+function answer2(msg){
+ document.getElementById("result2").innerText=msg;
+}
+
+let spinning=false;
+function spin(){
+ if(spinning)return;
+ spinning=true;
+ const wheel=document.getElementById("wheel");
+ document.getElementById("spinButton").disabled=true;
+ const turns=1800+Math.floor(Math.random()*720);
+ wheel.style.transform=`rotate(${turns}deg)`;
+
+ const messages=[
+ "Your challenge: Share a sweet memory! 💗",
+ "Your challenge: Say one lovely thing! 🥹",
+ "Your challenge: Make a funny promise for 2027! 🤭",
+ "Your challenge: Describe our friendship in one word! ✨"
+ ];
+
+ setTimeout(()=>{
+  document.getElementById("wheelResult").innerText=
+  messages[Math.floor(Math.random()*messages.length)];
+  document.getElementById("wheelNext").style.display="inline-block";
+  document.getElementById("spinButton").disabled=false;
+  spinning=false;
+ },3000);
+}
+
+function submitAnswer(){
+ const answerText=document.getElementById("typedAnswer").value.trim();
+ if(!answerText){
+  document.getElementById("typingResult").innerText=
+  "Please write something first! 🥹";
+  return;
+ }
+ show("p8");
+}
+
+function openLetter(){
+ document.getElementById("envelope").style.display="none";
+ document.getElementById("letterContent").style.display="block";
+}
+
+const symbols=["💗","✨","💙","💕","⭐","🌸"];
+setInterval(()=>{
+ const h=document.createElement("div");
+ h.className="heart";
+ h.innerText=symbols[Math.floor(Math.random()*symbols.length)];
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(16+Math.random()*20)+"px";
+ h.style.animationDuration=(5+Math.random()*5)+"s";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),10000);
+},500);
+
+function celebrate(){
+ const canvas=document.getElementById("confetti");
+ const ctx=canvas.getContext("2d");
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+
+ let bits=Array.from({length:180},()=>({
+  x:Math.random()*canvas.width,
+  y:-Math.random()*canvas.height,
+  size:3+Math.random()*5,
+  speed:2+Math.random()*5,
+  color:["#ffb5df","#ffe29a","#b7c7ff","#ffffff"][Math.floor(Math.random()*4)]
+ }));
+
+ let frame=0;
+ function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  bits.forEach(b=>{
+   ctx.fillStyle=b.color;
+   ctx.fillRect(b.x,b.y,b.size,b.size);
+   b.y+=b.speed;
+   b.x+=Math.sin(b.y/20);
+   if(b.y>canvas.height)b.y=-10;
+  });
+  frame++;
+  if(frame<220)requestAnimationFrame(draw);
+  else ctx.clearRect(0,0,canvas.width,canvas.height);
+ }
+ draw();
+}
+</script>
+</body>
+</html>
+
